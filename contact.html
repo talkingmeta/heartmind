@@ -100,50 +100,6 @@
 </div>
 </section>
 
-<!-- ===== Enquiry form ===== -->
-<section class="py-section-padding bg-surface-container-low border-y border-outline-variant">
-<div class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="text-center mb-10 reveal">
-<span class="text-secondary font-label-md text-label-md tracking-widest uppercase mb-2 block">Enquiry Form</span>
-<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">填寫查詢表格</h2>
-<p class="text-body-md text-on-surface-variant mt-3">填妥以下資料，我哋會盡快與你聯絡。送出後將會開啟你的電郵程式。</p>
-</div>
-<form id="contact-form" class="bg-white border border-outline-variant rounded-xl p-8 md:p-10 grid grid-cols-1 gap-6 reveal">
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-<div>
-<label for="name" class="block font-label-md text-label-md text-primary mb-2">姓名 <span class="text-error">*</span></label>
-<input id="name" name="name" type="text" required class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-secondary/40 text-on-surface" placeholder="你的稱呼"/>
-</div>
-<div>
-<label for="enquiry-type" class="block font-label-md text-label-md text-primary mb-2">查詢類型 <span class="text-error">*</span></label>
-<select id="enquiry-type" name="enquiry-type" required class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-secondary/40 text-on-surface">
-<option value="個人服務">個人服務</option>
-<option value="企業服務">企業服務</option>
-<option value="其他">其他查詢</option>
-</select>
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-<div>
-<label for="email" class="block font-label-md text-label-md text-primary mb-2">電郵 <span class="text-error">*</span></label>
-<input id="email" name="email" type="email" required class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-secondary/40 text-on-surface" placeholder="you@example.com"/>
-</div>
-<div>
-<label for="phone" class="block font-label-md text-label-md text-primary mb-2">電話 / WhatsApp</label>
-<input id="phone" name="phone" type="tel" class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-secondary/40 text-on-surface" placeholder="（選填）"/>
-</div>
-</div>
-<div>
-<label for="message" class="block font-label-md text-label-md text-primary mb-2">查詢內容 <span class="text-error">*</span></label>
-<textarea id="message" name="message" rows="5" required class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-secondary/40 text-on-surface" placeholder="簡單描述你的情況或需要⋯"></textarea>
-</div>
-<button type="submit" class="justify-self-start bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center gap-2">
-送出查詢 <span class="material-symbols-outlined text-[18px]">send</span>
-</button>
-<p id="form-note" class="text-body-md text-secondary hidden">已為你開啟電郵程式，如未自動彈出，歡迎直接 WhatsApp 或致電我哋。</p>
-</form>
-</div>
-</section>
 </main>
 
 <!-- ===== Footer ===== -->
@@ -182,36 +138,5 @@
 </footer>
 
 <script src="assets/main.js"></script>
-<script>
-  // Compose a mailto from the enquiry form so it works without a backend.
-  (function () {
-    var form = document.getElementById("contact-form");
-    if (!form) return;
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var type = encodeURIComponent(document.getElementById("enquiry-type").value);
-      var name = document.getElementById("name").value;
-      var email = document.getElementById("email").value;
-      var phone = document.getElementById("phone").value;
-      var msg = document.getElementById("message").value;
-      var to = type.indexOf("企業") !== -1
-        ? "corporate@heartmind-consulting.hk"
-        : "info@heartmind-consulting.hk";
-      var subject = "網站查詢｜" + decodeURIComponent(type) + "｜" + name;
-      var body =
-        "姓名：" + name + "\n" +
-        "電郵：" + email + "\n" +
-        "電話／WhatsApp：" + (phone || "—") + "\n" +
-        "查詢類型：" + decodeURIComponent(type) + "\n\n" +
-        "查詢內容：\n" + msg;
-      window.location.href =
-        "mailto:" + to +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
-      var note = document.getElementById("form-note");
-      if (note) note.classList.remove("hidden");
-    });
-  })();
-</script>
 </body>
 </html>
